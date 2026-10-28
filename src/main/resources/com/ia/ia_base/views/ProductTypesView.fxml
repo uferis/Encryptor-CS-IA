@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.ia.ia_base.controllers.ProductTypesController">
+   <top>
+      <HBox spacing="10" style="-fx-padding: 10;">
+         <Button text="New" fx:id="newButton" onAction="#handleNew" style="-fx-font-size: 14px;"/>
+         <Button text="Back" fx:id="backButton" onAction="#handleBack" style="-fx-font-size: 14px;"/>
+      </HBox>
+   </top>
+   <center>
+      <TableView fx:id="tableView" style="-fx-padding: 10;">
+         <columns>
+            <TableColumn text="ID" fx:id="idColumn" prefWidth="80"/>
+            <TableColumn text="Name" fx:id="nameColumn" prefWidth="200"/>
+            <TableColumn text="Description" fx:id="descriptionColumn" prefWidth="300"/>
+            <TableColumn text="Actions" fx:id="actionsColumn" prefWidth="150"/>
+         </columns>
+      </TableView>
+   </center>
+</BorderPane>
+
+
+

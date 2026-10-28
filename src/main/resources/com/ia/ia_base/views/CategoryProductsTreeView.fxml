@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.ia.ia_base.controllers.CategoryProductsTreeController">
+   <top>
+      <HBox spacing="10" style="-fx-padding: 10;">
+         <Button text="Refresh" fx:id="refreshButton" onAction="#handleRefresh" style="-fx-font-size: 14px;"/>
+         <Button text="Back" fx:id="backButton" onAction="#handleBack" style="-fx-font-size: 14px;"/>
+      </HBox>
+   </top>
+   <center>
+      <VBox style="-fx-padding: 10;">
+         <Label text="Categories and Products" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 0 0 10 0;"/>
+         <TreeTableView fx:id="treeTableView" style="-fx-padding: 10;">
+            <columns>
+               <TreeTableColumn text="Name" fx:id="nameColumn" prefWidth="300"/>
+               <TreeTableColumn text="SKU" fx:id="skuColumn" prefWidth="100"/>
+               <TreeTableColumn text="Price" fx:id="priceColumn" prefWidth="100"/>
+               <TreeTableColumn text="Description" fx:id="descriptionColumn" prefWidth="400"/>
+            </columns>
+         </TreeTableView>
+      </VBox>
+   </center>
+</BorderPane>
+

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.ia.ia_base.controllers.ProductsController">
+   <top>
+      <VBox spacing="10" style="-fx-padding: 10;">
+         <HBox spacing="10">
+            <Button text="New" fx:id="newButton" onAction="#handleNew" style="-fx-font-size: 14px;"/>
+            <Button text="Back" fx:id="backButton" onAction="#handleBack" style="-fx-font-size: 14px;"/>
+         </HBox>
+         <Separator/>
+         <Label text="Filters:" style="-fx-font-weight: bold;"/>
+         <HBox spacing="10">
+            <Label text="Title:" prefWidth="80"/>
+            <TextField fx:id="titleFilterField" promptText="Filter by title" prefWidth="200"/>
+            <Label text="Product Type:" prefWidth="100"/>
+            <ComboBox fx:id="productTypeFilterComboBox" promptText="All Types" prefWidth="150"/>
+            <Label text="Attribute:" prefWidth="80"/>
+            <ComboBox fx:id="attributeFilterComboBox" promptText="All Attributes" prefWidth="150"/>
+            <Label text="Attribute Value:" prefWidth="100"/>
+            <TextField fx:id="attributeValueFilterField" promptText="Filter by attribute value" prefWidth="200"/>
+            <Button text="Clear Filters" fx:id="clearFiltersButton" onAction="#clearFilters" style="-fx-font-size: 14px;"/>
+         </HBox>
+      </VBox>
+   </top>
+   <center>
+      <TableView fx:id="tableView" style="-fx-padding: 10;">
+         <columns>
+            <TableColumn text="SKU" fx:id="skuColumn" prefWidth="80"/>
+            <TableColumn text="Title" fx:id="titleColumn" prefWidth="200"/>
+            <TableColumn text="Description" fx:id="descriptionColumn" prefWidth="250"/>
+            <TableColumn text="Product Type" fx:id="productTypeColumn" prefWidth="120"/>
+            <TableColumn text="Category ID" fx:id="categoryColumn" prefWidth="100"/>
+            <TableColumn text="Price" fx:id="priceColumn" prefWidth="100"/>
+            <TableColumn text="Tax ID" fx:id="taxColumn" prefWidth="80"/>
+            <TableColumn text="Actions" fx:id="actionsColumn" prefWidth="150"/>
+         </columns>
+      </TableView>
+   </center>
+</BorderPane>
+

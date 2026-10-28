@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ia.ia_base.controllers.MainController">
+    
+    <center>
+        <VBox alignment="CENTER" spacing="20">
+            <padding>
+                <Insets bottom="20" left="20" right="20" top="20" />
+            </padding>
+            
+            <Label fx:id="welcomeLabel" style="-fx-font-size: 24px;" text="Welcome to Encryption App!" />
+         <Button fx:id="toEncryption" mnemonicParsing="false" prefHeight="41.0" prefWidth="179.0" text="Encryption" />
+         <Button fx:id="toDecryption" mnemonicParsing="false" prefHeight="41.0" prefWidth="179.0" text="Decryption" />
+         <Button fx:id="toSavedDocuments" mnemonicParsing="false" prefHeight="41.0" prefWidth="179.0" text="Saved Documents" />
+        </VBox>
+    </center>
+   <bottom>
+      <HBox prefHeight="50.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <children>
+            <Button fx:id="logOutBtn" mnemonicParsing="false" prefWidth="75.0" text="Log Out">
+               <HBox.margin>
+                  <Insets left="20.0" top="10.0" />
+               </HBox.margin>
+            </Button>
+         </children>
+      </HBox>
+   </bottom>
+    
+</BorderPane>
