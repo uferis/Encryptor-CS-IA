@@ -1,7 +1,6 @@
 package com.ia.ia_base.util;
 
 import com.ia.ia_base.models.User;
-import com.ia.ia_base.models.AdminUser;
 
 /**
  * Manages current user session.
@@ -41,8 +40,11 @@ public class SessionManager {
     /**
      * Checks if current user is admin using inheritance (instanceof)
      */
+    /*
     public boolean isAdmin() {
         return currentUser != null && currentUser instanceof AdminUser;
     }
+
+     */
 }
 

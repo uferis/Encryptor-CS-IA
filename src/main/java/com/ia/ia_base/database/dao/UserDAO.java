@@ -1,9 +1,7 @@
 package com.ia.ia_base.database.dao;
 
 import com.ia.ia_base.models.User;
-import com.ia.ia_base.models.Role;
-import com.ia.ia_base.models.AdminUser;
-import com.ia.ia_base.models.RegisteredUser;
+
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
@@ -11,50 +9,43 @@ import java.util.List;
 public class UserDAO extends BaseDAO<User> {
     
     public List<User> findAll() throws SQLException {
-        String sql = "SELECT u.*, r.id as role_id, r.name as role_name FROM users u " +
-                    "LEFT JOIN roles r ON u.role_id = r.id";
+        String sql = "SELECT users.* FROM users ";
         return executeQuery(sql);
     }
     
     public User findById(int id) throws SQLException {
-        String sql = "SELECT u.*, r.id as role_id, r.name as role_name FROM users u " +
-                    "LEFT JOIN roles r ON u.role_id = r.id WHERE u.id = ?";
+        String sql = "SELECT users.* FROM users " +
+                    "WHERE user.id = ?";
         List<User> results = executeQuery(sql, id);
         return results.isEmpty() ? null : results.get(0);
+        // results.get(0) gives the 1st element data
+        // We need 1 user (in this case), but we always put results in a list
+        // So the result will be the 1st of that list FOR ONE USER
     }
     
-    public User findByEmail(String email) throws SQLException {
-        String sql = "SELECT u.*, r.id as role_id, r.name as role_name FROM users u " +
-                    "LEFT JOIN roles r ON u.role_id = r.id WHERE u.email = ?";
-        List<User> results = executeQuery(sql, email);
+    public User findByUsername(String username) throws SQLException {
+        String sql = "SELECT users.* FROM users " +
+                    "WHERE users.username = ?";
+        List<User> results = executeQuery(sql, username);
         return results.isEmpty() ? null : results.get(0);
     }
-    
+
+
+    // Sends to database
     public int create(User entity) throws SQLException {
-        String sql = "INSERT INTO users (email, password_hash, role_id, is_blocked, must_change_password) " +
-                    "VALUES (?, ?, ?, ?, ?)";
-        Integer roleId = entity.getRole() != null && entity.getRole().getId() > 0 ? 
-                        entity.getRole().getId() : null;
+        String sql = "INSERT INTO users (username, passwordHash) " +
+                    "VALUES (?, ?)";
         return executeUpdate(sql, 
-            entity.getEmail(), 
-            entity.getPasswordHash(),
-            roleId,
-            entity.isBlocked(),
-            entity.isMustChangePassword()
+            entity.getUsername(),
+            entity.getPasswordHash()
         );
     }
     
     public int update(User entity) throws SQLException {
-        String sql = "UPDATE users SET email = ?, password_hash = ?, role_id = ?, " +
-                    "is_blocked = ?, must_change_password = ? WHERE id = ?";
-        Integer roleId = entity.getRole() != null && entity.getRole().getId() > 0 ? 
-                        entity.getRole().getId() : null;
+        String sql = "UPDATE users SET username = ?, passwordHash = ?, role_id = ? WHERE id = ?";
         return executeUpdate(sql,
-            entity.getEmail(),
+            entity.getUsername(),
             entity.getPasswordHash(),
-            roleId,
-            entity.isBlocked(),
-            entity.isMustChangePassword(),
             entity.getId()
         );
     }
@@ -63,49 +54,22 @@ public class UserDAO extends BaseDAO<User> {
         String sql = "DELETE FROM users WHERE id = ?";
         return executeUpdate(sql, id);
     }
-    
-    public int blockUser(int id) throws SQLException {
-        String sql = "UPDATE users SET is_blocked = true WHERE id = ?";
-        return executeUpdate(sql, id);
-    }
-    
-    public int unblockUser(int id) throws SQLException {
-        String sql = "UPDATE users SET is_blocked = false WHERE id = ?";
-        return executeUpdate(sql, id);
-    }
-    
+
+
     public int resetPassword(int id, String newPasswordHash) throws SQLException {
-        String sql = "UPDATE users SET password_hash = ?, must_change_password = true WHERE id = ?";
+        String sql = "UPDATE users SET passwordHash = ? WHERE id = ?";
         return executeUpdate(sql, newPasswordHash, id);
     }
     
     @Override
     protected User mapResultSetToEntity(ResultSet rs) throws SQLException {
         // Create appropriate User subclass based on role
-        User user;
-        String roleName = null;
-        
-        // Load role if exists
-        Role role = null;
-        if (rs.getObject("role_id") != null && !rs.wasNull()) {
-            role = new Role(rs.getInt("role_id"), rs.getString("role_name"));
-            roleName = role.getName();
-        }
-        
-        // Use inheritance - create AdminUser or RegisteredUser based on role
-        if (roleName != null && "administrator".equalsIgnoreCase(roleName)) {
-            user = new AdminUser();
-        } else {
-            user = new RegisteredUser();
-        }
-        
+        User user = new User();
+
         // Set common properties
         user.setId(rs.getInt("id"));
-        user.setEmail(rs.getString("email"));
-        user.setPasswordHash(rs.getString("password_hash"));
-        user.setBlocked(rs.getBoolean("is_blocked"));
-        user.setMustChangePassword(rs.getBoolean("must_change_password"));
-        user.setRole(role);
+        user.setUsername(rs.getString("username"));
+        user.setPasswordHash(rs.getString("passwordHash"));
         
         return user;
     }

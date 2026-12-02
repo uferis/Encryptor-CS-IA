@@ -2,8 +2,8 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
@@ -22,13 +22,12 @@
             </HBox>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="20.0">
                <children>
-                  <TextField prefHeight="26.0" prefWidth="383.0" promptText="Key" />
+                  <ChoiceBox fx:id="selectKeyChoiceBox" prefHeight="26.0" prefWidth="359.0" />
                </children>
             </HBox>
-            <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="20.0">
+            <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0">
                <children>
                   <Button fx:id="decryptBtn" alignment="CENTER" minWidth="200.0" mnemonicParsing="false" text="Decrypt" />
-                  <Button fx:id="saveFileBtn" alignment="CENTER" layoutX="10.0" layoutY="10.0" minWidth="200.0" mnemonicParsing="false" text="Save File" />
                   <Button fx:id="exportFileBtn" alignment="CENTER" layoutX="10.0" layoutY="36.0" minWidth="200.0" mnemonicParsing="false" text="Export File" />
                </children>
             </VBox>

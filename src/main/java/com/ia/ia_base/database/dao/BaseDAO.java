@@ -55,7 +55,7 @@ public abstract class BaseDAO<T> {
     protected List<T> executeQuery(String sql, Object... params) throws SQLException {
         checkDatabaseEnabled();
         
-        List<T> results = new ArrayList<>();
+        List<T> results = new ArrayList<>(); //List holds the results from the table
         try (Connection conn = dbConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
             

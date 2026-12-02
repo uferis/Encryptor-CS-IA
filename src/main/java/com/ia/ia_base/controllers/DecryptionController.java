@@ -33,8 +33,14 @@ public class DecryptionController extends BaseController {
     }
 
     public void setupMenuActions(){
-
+        backBtn.setOnAction(e -> backToPreviousWindow());
     }
 
+    public void backToPreviousWindow(){
+        changeScene("views/MainView.fxml");
+        if(stage != null){
+            stage.setTitle("Main");
+        }
+    }
 
 }

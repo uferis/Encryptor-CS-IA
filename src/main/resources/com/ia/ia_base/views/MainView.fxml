@@ -19,6 +19,7 @@
          <Button fx:id="toEncryption" mnemonicParsing="false" prefHeight="41.0" prefWidth="179.0" text="Encryption" />
          <Button fx:id="toDecryption" mnemonicParsing="false" prefHeight="41.0" prefWidth="179.0" text="Decryption" />
          <Button fx:id="toSavedDocuments" mnemonicParsing="false" prefHeight="41.0" prefWidth="179.0" text="Saved Documents" />
+         <Button fx:id="toSavedKeys" mnemonicParsing="false" prefHeight="41.0" prefWidth="179.0" text="Saved Keys" />
         </VBox>
     </center>
    <bottom>

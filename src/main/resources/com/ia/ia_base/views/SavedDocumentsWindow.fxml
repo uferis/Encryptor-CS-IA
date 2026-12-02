@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ia.ia_base.controllers.SavedDocumentsController">
+   <center>
+      <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+               <children>
+                  <Button fx:id="importFileBtn" mnemonicParsing="false" prefHeight="26.0" prefWidth="100.0" text="Import File" />
+                  <Label prefHeight="18.0" prefWidth="329.0" text="File Name" />
+               </children>
+            </HBox>
+            <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" spacing="20.0">
+               <children>
+                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+                     <children>
+                        <CheckBox fx:id="isEncryptedFile" mnemonicParsing="false" text="Encrypted File">
+                           <HBox.margin>
+                              <Insets left="10.0" right="10.0" />
+                           </HBox.margin>
+                        </CheckBox>
+                        <ChoiceBox fx:id="selectKeyChoiceBox" prefHeight="26.0" prefWidth="232.0" />
+                     </children>
+                     <padding>
+                        <Insets left="10.0" right="10.0" />
+                     </padding>
+                  </HBox>
+                  <Button fx:id="addFile" alignment="CENTER" mnemonicParsing="false" prefHeight="26.0" prefWidth="100.0" text="Add">
+                     <VBox.margin>
+                        <Insets left="10.0" right="10.0" />
+                     </VBox.margin>
+                  </Button>
+                  <TableView fx:id="fileTable" minHeight="150.0" prefHeight="150.0" prefWidth="542.0">
+                    <columns>
+                      <TableColumn prefWidth="120.80001527070999" text="Type" />
+                      <TableColumn prefWidth="299.2000274658203" text="Name" />
+                        <TableColumn prefWidth="177.5999755859375" text="Key" />
+                    </columns>
+                     <VBox.margin>
+                        <Insets left="10.0" right="10.0" />
+                     </VBox.margin>
+                  </TableView>
+                  <Button fx:id="exportFileBtn" alignment="CENTER" layoutX="10.0" layoutY="36.0" minWidth="200.0" mnemonicParsing="false" text="Export File">
+                     <VBox.margin>
+                        <Insets bottom="10.0" left="10.0" right="10.0" />
+                     </VBox.margin></Button>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </center>
+   <top>
+      <HBox alignment="CENTER" prefHeight="46.0" prefWidth="600.0" spacing="150.0" BorderPane.alignment="CENTER">
+         <children>
+            <Label prefHeight="54.0" prefWidth="320.0" text="Saved Documents">
+               <font>
+                  <Font size="36.0" />
+               </font>
+               <padding>
+                  <Insets right="20.0" />
+               </padding>
+            </Label>
+            <Button fx:id="backBtn" minWidth="100.0" mnemonicParsing="false" text="Back" />
+         </children>
+         <padding>
+            <Insets left="10.0" right="10.0" />
+         </padding>
+         <BorderPane.margin>
+            <Insets right="20.0" />
+         </BorderPane.margin>
+      </HBox>
+   </top>
+</BorderPane>

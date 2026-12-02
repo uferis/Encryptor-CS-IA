@@ -4,7 +4,8 @@ module com.ia.ia_base {
     requires transitive javafx.base;
     requires java.sql;
     requires java.desktop;
-    requires jbcrypt; // BCrypt for password hashing
+    requires jbcrypt;
+    //requires com.ia.ia_base; // BCrypt for password hashing
 
     opens com.ia.ia_base to javafx.fxml;
     opens com.ia.ia_base.controllers to javafx.fxml;

@@ -3,11 +3,6 @@ package com.ia.ia_base;
 import com.ia.ia_base.config.AppConfig;
 import com.ia.ia_base.controllers.LoginController;
 import com.ia.ia_base.database.DatabaseConnection;
-import com.ia.ia_base.database.dao.RoleDAO;
-import com.ia.ia_base.database.dao.UserDAO;
-import com.ia.ia_base.models.Role;
-import com.ia.ia_base.models.AdminUser;
-import com.ia.ia_base.util.PasswordHasher;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -28,7 +23,7 @@ public class MainApplication extends Application {
             try {
                 DatabaseConnection.getInstance().getConnection();
                 // Initialize database (create roles and admin user)
-                initializeDatabase();
+                //initializeDatabase();
                 System.out.println();
             } catch (SQLException e) {
                 System.err.println("WARNING: Failed to connect to database!");
@@ -59,6 +54,8 @@ public class MainApplication extends Application {
      * Initializes database: creates roles and admin user.
      * Simple initialization without service layer - suitable for IB IA.
      */
+
+    /*
     private void initializeDatabase() {
         try {
             createRolesIfNotExist();
@@ -70,7 +67,9 @@ public class MainApplication extends Application {
             e.printStackTrace();
         }
     }
-    
+    */
+
+    /*
     private void createRolesIfNotExist() throws SQLException {
         RoleDAO roleDAO = new RoleDAO();
         
@@ -91,7 +90,8 @@ public class MainApplication extends Application {
             System.out.println("✓ Created registered role");
         }
     }
-    
+    */
+    /*
     private void createAdminUserIfNotExist() throws SQLException {
         UserDAO userDAO = new UserDAO();
         RoleDAO roleDAO = new RoleDAO();
@@ -119,6 +119,8 @@ public class MainApplication extends Application {
         userDAO.create(admin);
         System.out.println("✓ Created administrator user: " + AppConfig.ADMIN_EMAIL);
     }
+
+    */
     
     @Override
     public void stop() {

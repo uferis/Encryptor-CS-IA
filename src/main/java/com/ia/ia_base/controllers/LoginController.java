@@ -15,7 +15,7 @@ import java.sql.SQLException;
 public class LoginController extends BaseController {
     
     @FXML
-    private TextField emailField;
+    private TextField usernameField;
     
     @FXML
     private PasswordField passwordField;
@@ -32,26 +32,22 @@ public class LoginController extends BaseController {
     
     @FXML
     private void handleLogin() {
-        String email = emailField.getText().trim();
+        String username = usernameField.getText().trim();
         String password = passwordField.getText();
         
-        if (email.isEmpty() || password.isEmpty()) {
+        if (username.isEmpty() || password.isEmpty()) {
             AlertManager.showError("Error", "Please enter email and password");
             return;
         }
         
         try {
-            User user = userDAO.findByEmail(email);
+            User user = userDAO.findByUsername(username);
             
             if (user == null) {
                 AlertManager.showError("Login Failed", "Invalid email or password");
                 return;
             }
-            
-            if (user.isBlocked()) {
-                AlertManager.showError("Account Blocked", "Your account has been blocked. Please contact administrator.");
-                return;
-            }
+
             
             if (!PasswordHasher.verifyPassword(password, user.getPasswordHash())) {
                 AlertManager.showError("Login Failed", "Invalid email or password");
@@ -60,12 +56,7 @@ public class LoginController extends BaseController {
             
             // Login successful
             SessionManager.getInstance().setCurrentUser(user);
-            
-            // Check if password must be changed
-            if (user.isMustChangePassword()) {
-                AlertManager.showWarning("Change Password", "You must change your password on first login.");
-                // TODO: Open password change dialog
-            }
+
             
             // Open main window
             changeScene("views/MainView.fxml");
@@ -89,8 +80,7 @@ public class LoginController extends BaseController {
             stage = (javafx.stage.Stage) registerLink.getScene().getWindow();
         }
         changeScene("views/RegistrationView.fxml");
-        if (stage != null) {
-            stage.setTitle("IA Base Application - Registration");
+        if (stage != null) {          stage.setTitle("Registration");
         }
     }
 }

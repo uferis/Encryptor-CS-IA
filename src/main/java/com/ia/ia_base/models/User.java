@@ -4,24 +4,18 @@ package com.ia.ia_base.models;
  * Abstract base class for all user types.
  * Demonstrates inheritance pattern for IB IA.
  */
-public abstract class User {
+public class User {
     private int id;
-    private String email;
+    private String username;
     private String passwordHash;
-    private Role role;
-    private boolean isBlocked;
-    private boolean mustChangePassword;
-    
+
     public User() {
     }
     
-    public User(int id, String email, String passwordHash, Role role) {
+    public User(int id, String username, String passwordHash) {
         this.id = id;
-        this.email = email;
+        this.username = username;
         this.passwordHash = passwordHash;
-        this.role = role;
-        this.isBlocked = false;
-        this.mustChangePassword = false;
     }
     
     public int getId() {
@@ -32,12 +26,12 @@ public abstract class User {
         this.id = id;
     }
     
-    public String getEmail() {
-        return email;
+    public String getUsername() {
+        return username;
     }
     
-    public void setEmail(String email) {
-        this.email = email;
+    public void setUsername(String username) {
+        this.username = username;
     }
     
     public String getPasswordHash() {
@@ -48,43 +42,19 @@ public abstract class User {
         this.passwordHash = passwordHash;
     }
     
-    public Role getRole() {
-        return role;
-    }
-    
-    public void setRole(Role role) {
-        this.role = role;
-    }
-    
-    public boolean isBlocked() {
-        return isBlocked;
-    }
-    
-    public void setBlocked(boolean blocked) {
-        isBlocked = blocked;
-    }
-    
-    public boolean isMustChangePassword() {
-        return mustChangePassword;
-    }
-    
-    public void setMustChangePassword(boolean mustChangePassword) {
-        this.mustChangePassword = mustChangePassword;
-    }
+    /**
+     * Abstract method - each user type can have different permissions
+     */
+   // public abstract boolean canManageUsers();
     
     /**
      * Abstract method - each user type can have different permissions
      */
-    public abstract boolean canManageUsers();
-    
-    /**
-     * Abstract method - each user type can have different permissions
-     */
-    public abstract boolean canManageCategories();
+    //public abstract boolean canManageCategories();
     
     @Override
     public String toString() {
-        return email + " (" + (role != null ? role.getName() : "no role") + ")";
+        return username;
     }
 }
 

@@ -16,7 +16,7 @@ public class DatabaseConnection {
     
     // Database settings - change as needed
     private static final String DB_URL = "jdbc:mysql://localhost:3306/";
-    private static final String DB_NAME = "login_db_ia";
+    private static final String DB_NAME = "encryptor_app_database";
     private static final String DB_USER = "root";
     private static final String DB_PASSWORD = "estrella";
     
