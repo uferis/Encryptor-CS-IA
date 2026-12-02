@@ -1,0 +1,1 @@
+Encryption application "Encryptor" created for the IB DP Computer Science Internal Assessment. Allows the user to save encryption keys, unencrypted and encrypted files using an SQL database. Uses the AES-GCM encryption algorithm to encrypt and decrypt text files. Created by Emilis Dumbliauskas.
